@@ -92,10 +92,6 @@ opendxp.bundle.campaigns.document.templateExport = Class.create({
             }.bind(this))
         });
 
-        menu.on('hide', function () {
-            menu.destroy();
-        });
-
         menu.showBy(button);
     }
 });
