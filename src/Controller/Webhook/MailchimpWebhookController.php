@@ -217,8 +217,8 @@ readonly class MailchimpWebhookController
 
         $expectedSecret = $driver->getWebhookSecret();
 
-        if ($expectedSecret === null) {
-            return true;
+        if (empty($expectedSecret)) {
+            return false;
         }
 
         $providedSecret = $request->query->getString('secret');
