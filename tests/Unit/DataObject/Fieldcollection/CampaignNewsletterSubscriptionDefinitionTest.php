@@ -16,6 +16,20 @@ use Instride\Bundle\OpenDxpCampaignsBundle\Enum\SubscriptionStatus;
  */
 final class CampaignNewsletterSubscriptionDefinitionTest extends Unit
 {
+    /**
+     * OpenDXP stores the collection per class in object_collection_{key}_{classId};
+     * MySQL/MariaDB reject table names over 64 characters (error 1103).
+     */
+    public function testCollectionTableNamesFitMysqlLimit(): void
+    {
+        foreach (\glob(\dirname(__DIR__, 4) . '/config/install/classes/*.json') ?: [] as $file) {
+            $classId = \json_decode((string) \file_get_contents($file), true, 512, \JSON_THROW_ON_ERROR)['id'];
+            $table = 'object_collection_CampaignNewsletterSubscription_' . $classId;
+
+            $this->assertLessThanOrEqual(64, \strlen($table), \sprintf('Table name "%s" is too long.', $table));
+        }
+    }
+
     public function testEveryDefinedFieldHasAnAbstractAccessor(): void
     {
         $declared = $this->abstractMethods();

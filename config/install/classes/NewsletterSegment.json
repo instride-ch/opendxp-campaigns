@@ -1,5 +1,5 @@
 {
-    "id": "opendxp_campaigns_segment",
+    "id": "cmp_segment",
     "description": "Newsletter segment (maps to a Mailchimp interest). Place under a NewsletterSegmentGroup.",
     "parentClass": "\\Instride\\Bundle\\OpenDxpCampaignsBundle\\Model\\DataObject\\AbstractNewsletterSegment",
     "useTraits": null,

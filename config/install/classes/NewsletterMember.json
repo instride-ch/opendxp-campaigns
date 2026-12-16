@@ -1,5 +1,5 @@
 {
-    "id": "opendxp_campaigns_member",
+    "id": "cmp_member",
     "description": "Newsletter member (subscribes to lists and belongs to segments/interests).",
     "parentClass": "\\Instride\\Bundle\\OpenDxpCampaignsBundle\\Model\\DataObject\\AbstractNewsletterMember",
     "useTraits": null,
